@@ -11,7 +11,10 @@
     // Width of S_AXI data bus
     parameter integer C_S_AXI_DATA_WIDTH  = 32,
     // Width of S_AXI address bus
-    parameter integer C_S_AXI_ADDR_WIDTH  = 4
+    parameter integer C_S_AXI_ADDR_WIDTH  = 4,
+    parameter INVERT_DATA = 0,
+    parameter INVERT_CLOCK = 0
+
   )
   (
     // Users to add ports here
@@ -461,6 +464,10 @@
     end
   end    
 
+wire sc_data_out_raw;
+wire sc_data_out;
+wire sc_clk_out_raw;
+wire sc_clk_out;
 
 
 
@@ -491,9 +498,10 @@
     IBUFDS_clk (
       .I(SC_CLK_OUT_P),       // Slow control clock out of the Timepix +
       .IB(SC_CLK_OUT_N),      // Slow control clock out of the Timepix -
-      .O(sc_clk_out)          // SC clock out
+      .O(sc_clk_out_raw)          // SC clock out
     );
-
+    assign sc_clk_out = (INVERT_CLOCK == 1) ? !sc_clk_out_raw : sc_clk_out_raw;
+    
   IBUFDS #(
       .DIFF_TERM("FALSE"),
       .IBUF_LOW_PWR("TRUE"),  // Lower power, lower performance
@@ -502,9 +510,9 @@
     IBUFDS_data (
       .I(SC_DATA_OUT_P),      // Slow control data out of the Timepix +
       .IB(SC_DATA_OUT_N),     // Slow control data out of the Timepix -
-      .O(sc_data_out)         // SC clock out
+      .O(sc_data_out_raw)         // SC clock out
     );
-
+    assign sc_data_out = (INVERT_DATA == 1) ? !sc_data_out_raw : sc_data_out_raw;
   // User logic ends
 
   endmodule

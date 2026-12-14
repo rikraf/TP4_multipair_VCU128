@@ -145,7 +145,9 @@ input wire S_AXI_RREADY;
 
   timepix4_sc_in_AXI #(
     .C_S_AXI_DATA_WIDTH(32),
-    .C_S_AXI_ADDR_WIDTH(4)
+    .C_S_AXI_ADDR_WIDTH(4),
+    .INVERT_DATA(0),
+    .INVERT_CLOCK(0)
   ) inst (
     .tpx_reset_n(tpx_reset_n),
     .SC_CLK_OUT_P(SC_CLK_OUT_P),

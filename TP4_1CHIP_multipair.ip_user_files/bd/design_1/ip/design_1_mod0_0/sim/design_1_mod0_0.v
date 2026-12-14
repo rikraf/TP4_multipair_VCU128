@@ -102,27 +102,27 @@ input wire init_clk;
 input wire clk100;
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_all RST" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_all, POLARITY ACTIVE_LOW, INSERT_VIP 0, PortWidth 1" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_all, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire reset_all;
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_tx_pll_dp RST" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_tx_pll_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0, PortWidth 1" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_tx_pll_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire reset_tx_pll_dp;
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_tx_dp RST" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_tx_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0, PortWidth 1" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_tx_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire reset_tx_dp;
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_rx_pll_dp RST" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_rx_pll_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0, PortWidth 1" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_rx_pll_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire reset_rx_pll_dp;
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_rx_dp RST" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_rx_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0, PortWidth 1" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_rx_dp, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire reset_rx_dp;
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 fifo_reset RST" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME fifo_reset, POLARITY ACTIVE_LOW, INSERT_VIP 0, PortWidth 1" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME fifo_reset, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 input wire fifo_reset;
 input wire decode_addr;
 input wire decode_TOTTOA;
@@ -149,8 +149,7 @@ output wire idle;
   tp4_2pair_HS_readout #(
     .N_PAIRS(1),
     .COMPILE_FOR_SIM(0),
-    .top_refck_src_vector(8'B11110000),
-    .bot_refck_src_vector(8'B11110000)
+    .WHICH_HW(0)
   ) inst (
     .top_p(top_p),
     .top_n(top_n),

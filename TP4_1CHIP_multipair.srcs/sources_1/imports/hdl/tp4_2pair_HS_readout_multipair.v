@@ -24,9 +24,9 @@
 module tp4_2pair_HS_readout #(
     parameter N_PAIRS = 8,          // number of top/bot pairs, 1 to 8
     parameter COMPILE_FOR_SIM = 0,
-    parameter [7:0] top_refck_src_vector = 8'b1111_0000,
-    parameter [7:0] bot_refck_src_vector = 8'b1111_0000
-    
+    //WHICH_HW = 0 for Single_ETU board, = 1 for TP4_COMPACT board set
+    parameter WHICH_HW = 0
+     
 )(
     input [N_PAIRS-1:0] top_p,
     input [N_PAIRS-1:0] top_n,
@@ -63,6 +63,12 @@ module tp4_2pair_HS_readout #(
     input [7:0] fake_rate,
     output idle
     );
+    
+    localparam [7:0] top_refck_src_vector = WHICH_HW ? 8'b1111_0000 : 8'b0000_0000;
+    localparam [7:0] bot_refck_src_vector = WHICH_HW ? 8'b1111_1111 : 8'b0000_0000;
+    localparam [7:0] top_invert_vector = WHICH_HW ? 8'b0000_1100 : 8'b0000_0000;
+    localparam [7:0] bot_invert_vector = WHICH_HW ? 8'b0000_1111 : 8'b0000_0000;
+
 
     //N_PAIRS pairs of (top, bot) inputs, 1 to 8.  Treat them as NCH = 2*N_PAIRS channels:
     //  top pair i is channel 2*i, bot pair i is channel 2*i+1
@@ -129,7 +135,8 @@ wire refclk0, refclk1;
          .reset_tx_dp(reset_tx_dp),
          .reset_rx_pll_dp(reset_rx_pll_dp),
          .reset_rx_dp(reset_rx_dp),
-         .rx_polarity(1'b1),
+         //.rx_polarity(1'b1),
+         .rx_polarity(!(top_invert_vector[i])),
          .block_sync_reset_in(1'b0),
          //.reference_clk_p(top_refclk_p[i]),
          //.reference_clk_n(top_refclk_n[i]),
@@ -155,7 +162,8 @@ wire refclk0, refclk1;
          .reset_tx_dp(reset_tx_dp),
          .reset_rx_pll_dp(reset_rx_pll_dp),
          .reset_rx_dp(reset_rx_dp),
-         .rx_polarity(1'b1),
+         //.rx_polarity(1'b1),
+         .rx_polarity(!(bot_invert_vector[i])),
          .block_sync_reset_in(1'b0),
          //.reference_clk_p(bot_refclk_p[i]),
          //.reference_clk_n(bot_refclk_n[i]),
